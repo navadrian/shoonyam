@@ -1,0 +1,152 @@
+/**
+ * Shoonyam Poker - Card Patterns
+ * SVG patterns for card backs, borders, and decorative elements
+ */
+
+/* Card Back Pattern - Classic diamond/crosshatch pattern */
+.pattern-card-back {
+  background-color: var(--color-card-black);
+  background-image: 
+    linear-gradient(45deg, var(--color-gold) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-gold) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-gold) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-gold) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Subtle card back pattern - less busy */
+.pattern-card-back--subtle {
+  background-color: var(--color-card-black);
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 175, 55, 0.1) 10px,
+      rgba(212, 175, 55, 0.1) 20px
+    );
+}
+
+/* Ornate border pattern */
+.pattern-border-ornate {
+  --border-color: var(--color-gold);
+  border: var(--card-border-width) solid var(--border-color);
+  position: relative;
+}
+
+.pattern-border-ornate::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--card-radius) - 4px);
+  pointer-events: none;
+}
+
+/* Double border effect */
+.pattern-border-double {
+  border: var(--card-border-width) solid var(--color-gold);
+  box-shadow: 
+    inset 0 0 0 4px var(--color-cream),
+    inset 0 0 0 6px var(--color-gold);
+}
+
+/* Felt texture pattern */
+.pattern-felt {
+  background-color: var(--color-felt);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23064516' fill-opacity='0.4' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* Card corner decorations */
+.pattern-corner {
+  position: relative;
+}
+
+.pattern-corner::before,
+.pattern-corner::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-gold);
+}
+
+.pattern-corner::before {
+  top: 8px;
+  left: 8px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.pattern-corner::after {
+  bottom: 8px;
+  right: 8px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Suit pattern backgrounds */
+.pattern-suit-spades {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%230A0A0A' fill-opacity='0.05' d='M30 5c-4 6-15 12-15 22 0 8 6 10 10 10 3 0 5-2 5-2v10h-6v5h12v-5h-6v-10s2 2 5 2c4 0 10-2 10-10 0-10-11-16-15-22z'/%3E%3C/svg%3E");
+}
+
+.pattern-suit-hearts {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23C41E3A' fill-opacity='0.05' d='M30 50s-18-12-18-27c0-8 6-13 13-13 4 0 5 3 5 3s1-3 5-3c7 0 13 5 13 13 0 15-18 27-18 27z'/%3E%3C/svg%3E");
+}
+
+.pattern-suit-diamonds {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23C41E3A' fill-opacity='0.05' d='M30 5L10 30l20 25 20-25z'/%3E%3C/svg%3E");
+}
+
+.pattern-suit-clubs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%230A0A0A' fill-opacity='0.05' d='M30 20c-5 0-9 4-9 9 0 3 2 6 4 7-3-1-7 1-7 6 0 4 4 8 9 8 3 0 6-2 7-4v9h-8v5h14v-5h-6v-9c1 2 4 4 7 4 5 0 9-4 9-8 0-5-4-7-7-6 2-1 4-4 4-7 0-5-4-9-9-9-3 0-5 2-7 5-2-3-4-5-7-5z'/%3E%3C/svg%3E");
+}
+
+/* Gold shimmer effect */
+.pattern-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.pattern-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.2),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Playing card texture */
+.pattern-card-texture {
+  background: 
+    linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%),
+    var(--color-cream);
+}
+
+/* Radial gradient for spotlight effect */
+.pattern-spotlight {
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-felt) 0%,
+    var(--color-felt-dark) 100%
+  );
+}
+

@@ -1,0 +1,250 @@
+/**
+ * Shoonyam Poker - BEM Utility Classes
+ * Reusable utility classes following BEM methodology
+ */
+
+/* ===== TEXT UTILITIES ===== */
+
+.text--display {
+  font-family: var(--font-display);
+}
+
+.text--body {
+  font-family: var(--font-body);
+}
+
+.text--mono {
+  font-family: var(--font-mono);
+}
+
+.text--gold {
+  color: var(--color-gold);
+}
+
+.text--red {
+  color: var(--color-card-red);
+}
+
+.text--black {
+  color: var(--color-card-black);
+}
+
+.text--cream {
+  color: var(--color-cream);
+}
+
+.text--uppercase {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.text--gradient-gold {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 50%,
+    var(--color-gold-dark) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== LAYOUT UTILITIES ===== */
+
+.layout--flex {
+  display: flex;
+}
+
+.layout--flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout--flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.layout--flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout--grid {
+  display: grid;
+}
+
+.layout--container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* ===== SPACING UTILITIES ===== */
+
+.spacing--section {
+  padding-block: var(--space-16);
+}
+
+.spacing--section-sm {
+  padding-block: var(--space-8);
+}
+
+.spacing--stack-sm > * + * {
+  margin-top: var(--space-sm);
+}
+
+.spacing--stack-md > * + * {
+  margin-top: var(--space-md);
+}
+
+.spacing--stack-lg > * + * {
+  margin-top: var(--space-lg);
+}
+
+/* ===== VISIBILITY UTILITIES ===== */
+
+.visibility--sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.visibility--mobile-only {
+  display: block;
+}
+
+.visibility--desktop-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .visibility--mobile-only {
+    display: none;
+  }
+
+  .visibility--desktop-only {
+    display: block;
+  }
+}
+
+/* ===== ANIMATION UTILITIES ===== */
+
+.animation--fade-in {
+  animation: fadeIn var(--duration-300) var(--ease-out);
+}
+
+.animation--slide-up {
+  animation: slideUp var(--duration-500) var(--ease-out);
+}
+
+.animation--card-deal {
+  animation: cardDeal var(--duration-700) var(--ease-card-flip);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardDeal {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) rotateX(-20deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) scale(1);
+  }
+}
+
+/* ===== INTERACTIVE UTILITIES ===== */
+
+.interactive--hover-lift {
+  transition: transform var(--duration-200) var(--ease-out),
+              box-shadow var(--duration-200) var(--ease-out);
+}
+
+.interactive--hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.interactive--hover-glow {
+  transition: box-shadow var(--duration-200) var(--ease-out);
+}
+
+.interactive--hover-glow:hover {
+  box-shadow: var(--card-shadow-gold);
+}
+
+.interactive--focus-ring:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ===== CARD UTILITIES ===== */
+
+.card-util--rounded {
+  border-radius: var(--card-radius);
+}
+
+.card-util--shadow {
+  box-shadow: var(--card-shadow);
+}
+
+.card-util--border {
+  border: var(--card-border-width) solid var(--color-gold);
+}
+
+.card-util--aspect {
+  aspect-ratio: var(--card-aspect-ratio);
+}
+
+/* ===== BACKGROUND UTILITIES ===== */
+
+.bg--black {
+  background-color: var(--color-card-black);
+}
+
+.bg--cream {
+  background-color: var(--color-cream);
+}
+
+.bg--gold {
+  background-color: var(--color-gold);
+}
+
+.bg--felt {
+  background-color: var(--color-felt);
+}
+
+.bg--surface {
+  background-color: var(--color-surface);
+}
+

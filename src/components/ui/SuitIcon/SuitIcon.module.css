@@ -1,0 +1,68 @@
+/**
+ * SuitIcon Component Styles - BEM Methodology
+ * Block: .suit
+ * Modifiers: --xs, --sm, --md, --lg, --xl, --2xl, --spade, --club, --heart, --diamond
+ */
+
+/* ===== BLOCK ===== */
+
+.suit {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform var(--duration-200) var(--ease-out);
+}
+
+/* ===== SIZE MODIFIERS ===== */
+
+.suit--xs {
+  width: 12px;
+  height: 12px;
+}
+
+.suit--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.suit--md {
+  width: 24px;
+  height: 24px;
+}
+
+.suit--lg {
+  width: 32px;
+  height: 32px;
+}
+
+.suit--xl {
+  width: 48px;
+  height: 48px;
+}
+
+.suit--2xl {
+  width: 64px;
+  height: 64px;
+}
+
+/* ===== COLOR MODIFIERS ===== */
+
+/* Black suits */
+.suit--spade,
+.suit--club {
+  color: var(--color-card-black);
+}
+
+/* Red suits */
+.suit--heart,
+.suit--diamond {
+  color: var(--color-card-red);
+}
+
+/* ===== HOVER EFFECTS (when parent is interactive) ===== */
+
+button:hover .suit,
+a:hover .suit,
+[role="button"]:hover .suit {
+  transform: scale(1.1);
+}
+

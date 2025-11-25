@@ -1,0 +1,236 @@
+/**
+ * Homepage Styles - BEM Methodology
+ */
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero__suits {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.hero__suits svg {
+  width: 120px;
+  height: 120px;
+  color: var(--color-cream);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-20) var(--space-6);
+  text-align: center;
+}
+
+.hero__overline {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.hero__title {
+  margin-bottom: var(--space-6);
+  letter-spacing: 0.2em;
+}
+
+.hero__subtitle {
+  max-width: 600px;
+  margin: 0 auto var(--space-8);
+}
+
+.hero__cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-gold);
+  font-size: var(--text-sm);
+  opacity: 0.6;
+}
+
+/* ===== ABOUT SECTION ===== */
+
+.about {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about__stats {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.about__stat {
+  text-align: center;
+}
+
+.about__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.about__cards {
+  display: flex;
+  gap: var(--space-4);
+  perspective: 1000px;
+}
+
+.about__card {
+  width: 150px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about__card:first-child {
+  transform: rotate(-5deg);
+}
+
+.about__card:last-child {
+  transform: rotate(5deg);
+  margin-left: -30px;
+}
+
+/* ===== RULES SECTION ===== */
+
+.rules__header {
+  margin-bottom: var(--space-12);
+}
+
+.rules__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.rules__card {
+  height: 100%;
+}
+
+.rules__cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.rules__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rules__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-cream);
+}
+
+.rules__list li svg {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* ===== LOCATION SECTION ===== */
+
+.location__header {
+  margin-bottom: var(--space-8);
+}
+
+/* ===== CONTACT SECTION ===== */
+
+.contact {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact__header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (min-width: 480px) {
+  .hero__cta {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero__suits svg {
+    width: 180px;
+    height: 180px;
+  }
+
+  .about {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about__card {
+    width: 180px;
+    height: 250px;
+  }
+
+  .rules__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__suits svg {
+    width: 240px;
+    height: 240px;
+  }
+
+  .rules__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+

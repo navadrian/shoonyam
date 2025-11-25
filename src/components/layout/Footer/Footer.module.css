@@ -1,0 +1,177 @@
+/**
+ * Footer Component Styles - BEM Methodology
+ * Block: .footer
+ * Elements: __container, __decoration, __content, __brand, __logo, __tagline, __contact, __heading,
+ *           __contactLink, __icon, __address, __social, __socialLinks, __socialLink, __bottom, __copyright
+ */
+
+/* ===== BLOCK ===== */
+
+.footer {
+  background-color: var(--color-card-black);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  color: var(--color-cream);
+}
+
+/* ===== ELEMENTS ===== */
+
+.footer__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6);
+}
+
+.footer__decoration {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  opacity: 0.2;
+}
+
+.footer__content {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.footer__brand {
+  text-align: center;
+}
+
+.footer__logo {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-gold);
+  text-decoration: none;
+  letter-spacing: var(--tracking-wider);
+  transition: color var(--duration-200) var(--ease-out);
+}
+
+.footer__logo:hover {
+  color: var(--color-gold-light);
+}
+
+.footer__tagline {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+}
+
+.footer__contact {
+  font-style: normal;
+}
+
+.footer__heading {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  margin-bottom: var(--space-4);
+}
+
+.footer__contactLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-cream);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+  transition: color var(--duration-200) var(--ease-out);
+}
+
+.footer__contactLink:hover {
+  color: var(--color-gold);
+}
+
+.footer__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.footer__address {
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+  line-height: var(--leading-relaxed);
+  margin-top: var(--space-2);
+}
+
+.footer__social {
+  text-align: center;
+}
+
+.footer__socialLinks {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.footer__socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: 
+    background-color var(--duration-200) var(--ease-out),
+    transform var(--duration-200) var(--ease-out);
+}
+
+.footer__socialLink:hover {
+  background-color: var(--color-gold);
+  color: var(--color-card-black);
+  transform: translateY(-2px);
+}
+
+.footer__bottom {
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+  text-align: center;
+}
+
+.footer__copyright {
+  font-size: var(--text-xs);
+  color: var(--color-gray-500);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (min-width: 768px) {
+  .footer__container {
+    padding: var(--space-16) var(--space-8);
+  }
+
+  .footer__content {
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: left;
+  }
+
+  .footer__brand {
+    text-align: left;
+  }
+
+  .footer__social {
+    text-align: right;
+  }
+
+  .footer__socialLinks {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__decoration {
+    gap: var(--space-8);
+  }
+}
+

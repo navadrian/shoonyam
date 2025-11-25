@@ -1,0 +1,106 @@
+/**
+ * Section Component Styles - BEM Methodology
+ * Block: .section
+ * Elements: __content
+ * Modifiers: --default, --dark, --light, --felt, --card, --spacing-*
+ */
+
+/* ===== BLOCK ===== */
+
+.section {
+  position: relative;
+  width: 100%;
+}
+
+/* ===== ELEMENTS ===== */
+
+.section__content {
+  width: 100%;
+}
+
+.section__content--container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+/* ===== VARIANT MODIFIERS ===== */
+
+.section--default {
+  background-color: var(--color-card-black);
+  color: var(--color-cream);
+}
+
+.section--dark {
+  background-color: var(--color-gray-900);
+  color: var(--color-cream);
+}
+
+.section--light {
+  background-color: var(--color-cream);
+  color: var(--color-card-black);
+}
+
+.section--felt {
+  background-color: var(--color-felt);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23064516' fill-opacity='0.4' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+  color: var(--color-cream);
+}
+
+.section--card {
+  background-color: var(--color-cream);
+  background-image: 
+    linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%);
+  color: var(--color-card-black);
+}
+
+/* ===== SPACING MODIFIERS ===== */
+
+.section--spacing-none {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.section--spacing-sm {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.section--spacing-md {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+
+.section--spacing-lg {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+.section--spacing-xl {
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (min-width: 768px) {
+  .section__content--container {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section--spacing-lg {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
+  }
+
+  .section--spacing-xl {
+    padding-top: var(--space-32);
+    padding-bottom: var(--space-32);
+  }
+}
+

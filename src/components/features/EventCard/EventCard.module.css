@@ -1,0 +1,283 @@
+/**
+ * EventCard Component Styles - BEM Methodology
+ * Block: .eventCard
+ * Elements: __inner, __front, __back, __corner, __cornerValue, __center, __suitLarge,
+ *           __title, __meta, __date, __time, __type, __buyIn, __hint, __backContent,
+ *           __backTitle, __details, __detailRow, __description, __cta, __backPattern
+ * Modifiers: --spade, --heart, --diamond, --club, --flipped, --top, --bottom
+ */
+
+/* ===== BLOCK ===== */
+
+.eventCard {
+  position: relative;
+  width: 280px;
+  height: 400px;
+  perspective: 1000px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.eventCard:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: var(--card-radius);
+}
+
+/* ===== ELEMENTS ===== */
+
+.eventCard__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--ease-card-flip);
+  transform-style: preserve-3d;
+}
+
+.eventCard__front,
+.eventCard__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.eventCard__front {
+  background-color: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.eventCard__back {
+  background-color: var(--color-card-black);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--card-shadow-lg);
+}
+
+.eventCard__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 2;
+}
+
+.eventCard__corner--top {
+  top: var(--space-3);
+  left: var(--space-3);
+}
+
+.eventCard__corner--bottom {
+  bottom: var(--space-3);
+  right: var(--space-3);
+  transform: rotate(180deg);
+}
+
+.eventCard__cornerValue {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  line-height: 1;
+  color: var(--card-suit-color, var(--color-card-black));
+}
+
+.eventCard__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.eventCard__suitLarge {
+  margin-bottom: var(--space-4);
+  opacity: 0.15;
+  color: var(--card-suit-color, var(--color-card-black));
+}
+
+.eventCard__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--color-card-black);
+  margin-bottom: var(--space-2);
+  line-height: var(--leading-tight);
+}
+
+.eventCard__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.eventCard__date {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-gray-700);
+}
+
+.eventCard__time {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-gray-500);
+}
+
+.eventCard__type {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--card-suit-color, var(--color-card-black));
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  border-radius: 100px;
+  margin-bottom: var(--space-3);
+}
+
+.eventCard__buyIn {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-gold);
+}
+
+.eventCard__hint {
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+  text-align: center;
+  margin-top: auto;
+}
+
+/* Back side */
+.eventCard__backContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6);
+  color: var(--color-cream);
+}
+
+.eventCard__backTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-gold);
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
+.eventCard__details {
+  margin-bottom: var(--space-4);
+}
+
+.eventCard__detailRow {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.eventCard__detailRow dt {
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.eventCard__detailRow dd {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-cream);
+}
+
+.eventCard__description {
+  font-size: var(--text-sm);
+  color: var(--color-gray-300);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+  flex: 1;
+}
+
+.eventCard__cta {
+  margin-top: auto;
+}
+
+.eventCard__backPattern {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 175, 55, 0.05) 10px,
+      rgba(212, 175, 55, 0.05) 20px
+    );
+  pointer-events: none;
+}
+
+/* ===== SUIT MODIFIERS ===== */
+
+.eventCard--spade {
+  --card-suit-color: var(--color-card-black);
+}
+
+.eventCard--club {
+  --card-suit-color: var(--color-card-black);
+}
+
+.eventCard--heart {
+  --card-suit-color: var(--color-card-red);
+}
+
+.eventCard--diamond {
+  --card-suit-color: var(--color-card-red);
+}
+
+/* ===== FLIPPED STATE ===== */
+
+.eventCard--flipped .eventCard__inner {
+  transform: rotateY(180deg);
+}
+
+/* ===== HOVER STATE ===== */
+
+.eventCard:hover .eventCard__inner {
+  transform: translateY(-8px);
+}
+
+.eventCard--flipped:hover .eventCard__inner {
+  transform: rotateY(180deg) translateY(-8px);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 767px) {
+  .eventCard {
+    width: 240px;
+    height: 340px;
+  }
+
+  .eventCard__title {
+    font-size: var(--text-lg);
+  }
+
+  .eventCard__backContent {
+    padding: var(--space-4);
+  }
+}
+

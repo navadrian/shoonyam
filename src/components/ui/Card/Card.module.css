@@ -1,0 +1,211 @@
+/**
+ * Card Component Styles - BEM Methodology
+ * Block: .card
+ * Elements: __corner, __content, __header, __body, __footer
+ * Modifiers: --default, --elevated, --outlined, --glass, --suit-*, --interactive, --corners, --flipped
+ */
+
+/* ===== BLOCK ===== */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-cream);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transition: 
+    transform var(--duration-300) var(--ease-out),
+    box-shadow var(--duration-300) var(--ease-out);
+}
+
+/* ===== ELEMENTS ===== */
+
+.card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-md);
+}
+
+.card__header {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-gray-200);
+  margin-bottom: var(--space-sm);
+}
+
+.card__body {
+  flex: 1;
+}
+
+.card__footer {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-gray-200);
+  margin-top: auto;
+}
+
+.card__corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-gold);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card__corner--top-left {
+  top: var(--space-2);
+  left: var(--space-2);
+  border-right: none;
+  border-bottom: none;
+}
+
+.card__corner--top-right {
+  top: var(--space-2);
+  right: var(--space-2);
+  border-left: none;
+  border-bottom: none;
+}
+
+.card__corner--bottom-left {
+  bottom: var(--space-2);
+  left: var(--space-2);
+  border-right: none;
+  border-top: none;
+}
+
+.card__corner--bottom-right {
+  bottom: var(--space-2);
+  right: var(--space-2);
+  border-left: none;
+  border-top: none;
+}
+
+/* ===== VARIANT MODIFIERS ===== */
+
+/* Default variant */
+.card--default {
+  background-color: var(--color-cream);
+  box-shadow: var(--card-shadow);
+}
+
+/* Elevated variant */
+.card--elevated {
+  background-color: var(--color-white);
+  box-shadow: var(--card-shadow-lg);
+}
+
+/* Outlined variant */
+.card--outlined {
+  background-color: transparent;
+  border: var(--card-border-width) solid var(--color-gold);
+  box-shadow: none;
+}
+
+/* Glass variant */
+.card--glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card--glass .card__content {
+  color: var(--color-cream);
+}
+
+/* ===== SUIT MODIFIERS ===== */
+
+.card--suit-spade {
+  --card-accent: var(--color-card-black);
+}
+
+.card--suit-club {
+  --card-accent: var(--color-card-black);
+}
+
+.card--suit-heart {
+  --card-accent: var(--color-card-red);
+}
+
+.card--suit-diamond {
+  --card-accent: var(--color-card-red);
+}
+
+.card--suit-spade .card__corner,
+.card--suit-club .card__corner {
+  border-color: var(--color-card-black);
+}
+
+.card--suit-heart .card__corner,
+.card--suit-diamond .card__corner {
+  border-color: var(--color-card-red);
+}
+
+/* ===== STATE MODIFIERS ===== */
+
+/* Interactive state */
+.card--interactive {
+  cursor: pointer;
+}
+
+.card--interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-xl);
+}
+
+.card--interactive:active {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.card--interactive:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Corners enabled */
+.card--corners .card__content {
+  padding: var(--space-8);
+}
+
+/* Flipped state (card back) */
+.card--flipped {
+  background-color: var(--color-card-black);
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(212, 175, 55, 0.15) 10px,
+      rgba(212, 175, 55, 0.15) 20px
+    );
+}
+
+.card--flipped .card__content {
+  opacity: 0;
+}
+
+.card--flipped .card__corner {
+  border-color: var(--color-gold);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 767px) {
+  .card__content {
+    padding: var(--space-sm);
+  }
+  
+  .card--corners .card__content {
+    padding: var(--space-6);
+  }
+  
+  .card__corner {
+    width: 16px;
+    height: 16px;
+  }
+}
+

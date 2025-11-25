@@ -1,0 +1,133 @@
+/**
+ * Text Component Styles - BEM Methodology
+ * Block: .text
+ * Modifiers: --variant-*, --size-*, --weight-*, --color-*, --align-*, --gradient, --uppercase
+ */
+
+/* ===== BLOCK ===== */
+
+.text {
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== VARIANT MODIFIERS ===== */
+
+.text--display {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text--heading {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+}
+
+.text--subheading {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-snug);
+}
+
+.text--body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-relaxed);
+}
+
+.text--caption {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+}
+
+.text--overline {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+/* ===== SIZE MODIFIERS ===== */
+
+.text--size-xs { font-size: var(--text-xs); }
+.text--size-sm { font-size: var(--text-sm); }
+.text--size-md { font-size: var(--text-base); }
+.text--size-lg { font-size: var(--text-lg); }
+.text--size-xl { font-size: var(--text-xl); }
+.text--size-2xl { font-size: var(--text-2xl); }
+.text--size-3xl { font-size: var(--text-3xl); }
+.text--size-4xl { font-size: var(--text-4xl); }
+.text--size-5xl { font-size: var(--text-5xl); }
+.text--size-6xl { font-size: var(--text-6xl); }
+
+/* ===== WEIGHT MODIFIERS ===== */
+
+.text--weight-light { font-weight: var(--font-light); }
+.text--weight-normal { font-weight: var(--font-normal); }
+.text--weight-medium { font-weight: var(--font-medium); }
+.text--weight-semibold { font-weight: var(--font-semibold); }
+.text--weight-bold { font-weight: var(--font-bold); }
+.text--weight-extrabold { font-weight: var(--font-extrabold); }
+
+/* ===== COLOR MODIFIERS ===== */
+
+.text--color-primary {
+  color: var(--color-text-primary);
+}
+
+.text--color-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text--color-inverse {
+  color: var(--color-text-inverse);
+}
+
+.text--color-gold {
+  color: var(--color-gold);
+}
+
+.text--color-red {
+  color: var(--color-card-red);
+}
+
+.text--color-inherit {
+  color: inherit;
+}
+
+/* ===== ALIGNMENT MODIFIERS ===== */
+
+.text--align-left { text-align: left; }
+.text--align-center { text-align: center; }
+.text--align-right { text-align: right; }
+
+/* ===== STYLE MODIFIERS ===== */
+
+.text--gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 50%,
+    var(--color-gold-dark) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text--uppercase {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
